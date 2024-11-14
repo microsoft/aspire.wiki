@@ -1,6 +1,6 @@
 The following are the steps that need to be taken as part of a new release of .NET Aspire.
 
-## Things to do _before _release day
+## Things to do _before_ release day
 
 * Share steps with validation team on how to acquire the release candidate.
 * Define who is writing the blog post for the announcement.
