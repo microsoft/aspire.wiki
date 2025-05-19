@@ -15,7 +15,7 @@ The following are the steps that need to be taken as part of a new release of .N
     * ServiceDiscovery packages should be shipped with the dotnetframework NuGet org
     * Aspire.* packages should be shipped with the Aspire org token
 * Submit a PR to update our supported policy to the [website repo](https://github.com/dotnet/website)
-* Submit a PR to update the templates in the relevant Visual Studio versions
+* ~~Submit a PR to update the templates in the relevant Visual Studio versions~~
 * Submit a PR in the [dotnet-docker](https://github.com/dotnet/dotnet-docker) repo to update the dashboard Docker image.
 * Ship Blog Post
 * Ship Api Docs
