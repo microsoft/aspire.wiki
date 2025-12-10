@@ -19,6 +19,7 @@ The following are the steps that need to be taken as part of a new release of .N
 * Submit a PR in the [dotnet-docker](https://github.com/dotnet/dotnet-docker) repo to update the dashboard Docker image.
 * Ship Blog Post
 * Ship Api Docs
+* Update the aka.ms/aspire/update link to point to latest package version update instructions (which is displayed on banner from the dashboard)
 * Merge changes from internal branch (if applicable) and tag the release commit.
 * Create a new GitHub release based on that tag.
 * Create a PR to update our https://github.com/dotnet/aspire-samples and https://github.com/dotnet/eshop repositories
