@@ -16,12 +16,13 @@ The following are the steps that need to be taken as part of a new release of .N
     * Aspire.* packages should be shipped with the Aspire org token
 * Submit a PR to update our supported policy to the [website repo](https://github.com/dotnet/website)
 * ~~Submit a PR to update the templates in the relevant Visual Studio versions~~
-* Submit a PR in the [dotnet-docker](https://github.com/dotnet/dotnet-docker) repo to update the dashboard Docker image.
+* Submit a PR in the [dotnet-docker](https://github.com/dotnet/dotnet-docker) repo to update the dashboard Docker image. (Run `dotnet run --project ./eng/update-dependencies -- from-channel 8104 https://github.com/dotnet/aspire` to change it)
 * Ship Blog Post
 * Ship Api Docs
 * Update the aka.ms/aspire/update link to point to latest package version update instructions (which is displayed on banner from the dashboard)
 * Merge changes from internal branch (if applicable) and tag the release commit.
 * Create a new GitHub release based on that tag.
+* Promote the final build to the GA channel so `aspire update --self` works (To do this, run `darc add-build-to-channel --id <BuildID> --channel 'Aspire 9.x GA'`)
 * Create a PR to update our https://github.com/dotnet/aspire-samples and https://github.com/dotnet/eshop repositories
 * Push all packages to our public dotnet-public repo by queuing a build from [this pipeline](https://dev.azure.com/dnceng/internal/_build?definitionId=931)
 * Send a PR into main branch to update Package Validation version to match the published version
