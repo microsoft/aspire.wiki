@@ -27,8 +27,5 @@ The following are the steps that need to be taken as part of a new release of .N
 * Push all packages to our public dotnet-public repo by queuing a build from [this pipeline](https://dev.azure.com/dnceng/internal/_build?definitionId=931)
 * Send a PR into main branch to update Package Validation version to match the published version
 * Publish VS Code extension to marketplace
-  1. Download aspire-extension VSIX artifact 
-  2. Follow [vsce tool publish instructions](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#vsce)
-    1. `vsce login microsoft-aspire`
-    2. Create PAT and paste in
-    3. Run `vsce publish --packagePath {downloadPath}`
+  1. Generate an azdo [PAT](https://dev.azure.com/dnceng/_usersSettings/tokens) with the "Publish" Marketplace permission
+  2. Run a manual build of the [microsoft-aspire](https://dev.azure.com/dnceng/internal/_build?definitionId=1602&_a=summary) pipeline, triggering extension release.
