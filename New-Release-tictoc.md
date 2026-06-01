@@ -27,5 +27,9 @@ The following are the steps that need to be taken as part of a new release of .N
 * Push all packages to our public dotnet-public repo by queuing a build from [this pipeline](https://dev.azure.com/dnceng/internal/_build?definitionId=931)
 * Send a PR into main branch to update Package Validation version to match the published version
 * Publish VS Code extension to marketplace
-  1. Generate an azdo [PAT](https://dev.azure.com/dnceng/_usersSettings/tokens) with the "Publish" Marketplace permission
-  2. Run a manual build of the [microsoft-aspire](https://dev.azure.com/dnceng/internal/_build?definitionId=1602&_a=summary) pipeline, triggering extension release.
+  1. Trigger the [extension release workflow](https://github.com/microsoft/aspire/actions/workflows/extension-release.yml), which will open a PR updating the version and changelog. Wait for the [generate release notes](https://github.com/microsoft/aspire/actions/workflows/extension-changelog.lock.yml) agentic workflow to finish, which will update the changelog in the draft PR
+  1. Approve and merge that PR into main, and either kick off a manual build of [microsoft-aspire](https://dev.azure.com/dnceng/internal/_build?definitionId=1602&_a=summary) main branch or wait for the next batched build 
+  1. Ensure you are a contributor or owner to the [marketplace publisher](https://marketplace.visualstudio.com/manage/publishers/microsoft-aspire)
+  1. Generate an azdo [PAT](https://dev.azure.com/dnceng/_usersSettings/tokens) with the "Publish" Marketplace permission, if you have not already done so within the past week
+  1. Set `VscePublishToken` to that PAT on [this](https://dev.azure.com/dnceng/internal/_library?itemType=VariableGroups&view=VariableGroupView&variableGroupId=234&path=Aspire-Release-Secrets) variable group
+  1. Follow the remaining release instructions in the generated PR
