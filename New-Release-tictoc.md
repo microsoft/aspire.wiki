@@ -32,4 +32,4 @@ The following are the steps that need to be taken as part of a new release of .N
   1. Ensure you are a contributor or owner to the [marketplace publisher](https://marketplace.visualstudio.com/manage/publishers/microsoft-aspire)
   1. Generate an azdo [PAT](https://dev.azure.com/dnceng/_usersSettings/tokens) with the "Publish" Marketplace permission, if you have not already done so within the past week
   1. Set `VscePublishToken` to that PAT on [this](https://dev.azure.com/dnceng/internal/_library?itemType=VariableGroups&view=VariableGroupView&variableGroupId=234&path=Aspire-Release-Secrets) variable group
-  1. Follow the remaining release instructions in the generated PR
+  1. Follow the remaining release instructions in the generated PR. An example can be found [here](https://github.com/microsoft/aspire/pull/17769)
